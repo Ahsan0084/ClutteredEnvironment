@@ -1,0 +1,40 @@
+state_type: kinematic_car
+input_type: kinematic_car
+
+controller_type: KINEMATIC_NONCONVEX_MPC
+max_rate: 20
+init_delay: 0 # time to wait for estimator to converge to init. position
+publish_trajectory: true
+
+ready_to_receive: 0  # Hack: the controller will set this to 1 when it's ready to start receiving
+
+controller_params:
+  # Q1: 180.0
+  # Q2: 160.0
+  # R1: 0.2
+  # R2: 0.3
+  # R3: 0.2
+  Q1: .1
+  Q2: .1
+  R1: .02
+  R2: .003
+  lag_compensation_time: 0.02
+  solver_type: ACADOS_NONCONVEX
+  visualize_planner: true
+
+# Visualization parameters for mpc visualizer
+visualizer:
+  type: mpc_multiphase
+  rate: 20
+
+  # Visualizer specific  parameters
+  frame_id: crs_frame # default
+  namespace: mpc # default
+
+  double_min_velocity: 1.5 # Min velocity for visualization (this or below gets mapped to blue)
+  double_max_velocity: 2.5 # Max velocity for visualization (this or above gets mapped to red)
+
+  planned:
+    size_x: 0.04 # 0.07 for arrows
+    size_y: 0.04 # 0.02 for arrows
+    size_z: 0.04 # 0.02 for arrows

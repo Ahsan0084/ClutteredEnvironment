@@ -1,0 +1,7 @@
+<launch>
+<arg name="obstacles_config" default="$(find obstacle_publisher)/config/obstacles.yaml" />
+
+<node pkg="obstacle_publisher" name="obstacle_publisher_node" type="obstacle_publisher.py" output="screen">
+    <rosparam command="load" file="$(arg obstacles_config)" />
+</node>
+</launch>

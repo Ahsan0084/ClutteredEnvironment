@@ -1,0 +1,108 @@
+<launch>
+    <!--
+        Starts main crs components which are shared regardless of simulation or real world experiment setup
+    -->
+
+    <!-- =================================================================
+                         Important Input Arguments
+         ================================================================= -->
+
+    <arg name = "namespace"           default = "car_1"       doc = "Namespace of all the nodes. Use this to launch different cars. "/>
+    <arg name = "view_rviz"           default = "true"        doc = "If true, starts an rviz node for visualization "/>
+
+    <arg name = "track_name"          default = "DEMO_TRACK"  doc = "Name of the track that should be loaded. "/>
+    <arg name = "reference_name"      default = "REFERENCE"   doc = "Name of the reference that should be loaded. "/>
+    <arg name = "load_reference"      default = "true"        doc = "If true, loads reference yaml file."/>
+
+    <!-- Recording arguments  -->
+    <arg name = "launch_planner"      default = "true"/>
+
+    <arg name = "gt_topic"            default = "ros_simulator/gt_state"   doc = "Topic where the gt state estimate is published" />
+
+
+    <!-- =================================================================
+                        Remap Topics Argument
+         ================================================================= -->
+
+    <!-- <arg name = "control_state_topic" default = "estimation_node/best_state"/> -->
+    <arg name = "control_state_topic" default = "$(arg gt_topic)"/>
+    <arg name = "control_input_topic" default = "control_input"/>
+    <arg name = "world_frame"         default = "world"/>
+    <arg name = "track_frame"         default = "world"/>
+    <arg name = "obstacles_topic"     default = "/mocap/all_obstacles"/>
+
+    <!-- =================================================================
+                         Configuration Yaml Files
+         ================================================================= -->
+
+    <arg name = "model_config"          default = "$(find kinematic_model)/config/model_params.yaml" />
+    <arg name = "simulator_config"      default = "$(find ros_simulator)/config/pacejka_car_simulator.yaml" />
+    <arg name = "controller_config"     default = "$(find ros_controllers)/config/mpc_controller.yaml" />
+    <arg name = "solver_config"         default = "add_a_reasonable_default.yaml" />
+    <arg name = "visualizer_config"     default = "$(find car_track_visualizer)/config/car_track_visualizer.yaml" />
+    <arg name = "planner_config"        default = "$(find ros_planners)/config/circle_planner.yaml" />
+
+    <arg name ="controller_start_delay" default = "4" doc = "Time delay in (s) until the controller is spawned." />
+
+    <!-- ==============================================================
+                               Start Nodes
+         ==============================================================  -->
+
+    <group ns = "$(arg namespace)">
+        <!-- Load the track configuration into the /track parameters. -->
+        <rosparam command = "load" file = "$(find track_generation)/tracks/$(arg track_name).yaml" />
+
+        <group if="$(arg load_reference)">
+            <!-- Load the reference configuration into the /reference parameters. -->
+            <rosparam command = "load" file = "$(find track_generation)/tracks/$(arg reference_name).yaml" />
+        </group>
+
+        <!-- Load the Model -->
+        <group ns = "model">
+            <rosparam command = "load" file = "$(arg model_config)" />
+        </group>
+
+        <!-- ==============================================================
+                               Controller Node
+             ===============================================================     -->
+        <include file = "$(find ros_controllers)/launch/default.launch" >
+            <arg name = "controller_config_file" value = "$(arg controller_config)" />
+            <arg name = "solver_config_file"     value = "$(arg solver_config)" />
+            <arg name = "car_state_topic"        value = "$(arg control_state_topic)" />
+            <arg name = "visualizer_topic"       value = "/controller_visualization" />
+            <arg name = "start_delay"            value = "$(arg controller_start_delay)" />
+
+            <arg name = "car_input_topic"        value = "$(arg control_input_topic)"/>
+        </include>
+
+        <!-- ==============================================================
+                               Planner Node
+             ===============================================================     -->
+        <group if = "$(arg launch_planner)">
+            <include file = "$(find ros_planners)/launch/default.launch">
+                <arg name = "planner_config_file"    value = "$(arg planner_config)" />
+                <arg name = "car_state_topic"        value = "$(arg control_state_topic)" />
+                <arg name = "controller_trajectory_topic" value = "controller_node/trajectory" />
+                <arg name = "visualizer_topic"       value = "/controller_visualization" />
+                <arg name = "trajectory_topic"       value = "trajectory" />
+            </include>
+        </group>
+
+        <!-- ==============================================================
+                               Visualization Node
+             ==============================================================     -->
+        <include file = "$(find car_track_visualizer)/launch/default.launch">
+            <arg name = "visualizer_config"   value = "$(arg visualizer_config)" />
+            <arg name = "namespace"           value = "$(arg namespace)" />
+            <arg name = "gt_car_state_topic"  value = "$(arg gt_topic)" />
+            <arg name = "est_car_state_topic" value = "estimation_node/best_state" />
+            <arg name = "obstacles_topic"     value = "$(arg obstacles_topic)" />
+            <arg name = "car_topic"           value = "/car_visualization" />
+            <arg name = "track_topic"         value = "/track" />
+        </include>
+
+    </group>
+
+    <node pkg = "rviz" name = "rviz" type = "rviz" args = "-d $(find car_track_visualizer)/config/single_car.rviz" if = "$(arg view_rviz)" />
+
+</launch>

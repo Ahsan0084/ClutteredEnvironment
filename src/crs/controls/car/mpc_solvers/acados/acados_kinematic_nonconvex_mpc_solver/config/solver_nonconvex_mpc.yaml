@@ -1,0 +1,34 @@
+# High level configuration for acados solver creation
+
+solver_params:
+  N: 20 # Time Horizon
+  Ts: 0.04 # 25 Hz
+  num_segments: 3
+  num_obstacles: 15
+  euclidean_offset_cost: False
+
+# State Bounds
+model_bounds:
+    x_min: -2.0
+    x_max: 2.0
+
+    y_min: -0.8
+    y_max: 0.8
+
+    yaw_min: -1000.0
+    yaw_max: 1000.0
+
+    v_min: -1.0
+    v_max: 1.0
+
+    delta_min: -0.4
+    delta_max: 0.4
+
+    T_min: -10.0
+    T_max: 10.0
+
+    ddelta_min: -5.0
+    ddelta_max: 5.0
+
+    dT_min: -10.0
+    dT_max: 10.0

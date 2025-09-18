@@ -1,0 +1,41 @@
+load_obstacles: False     # Load them from this yaml file
+generate_obstacles: True  # Randomly generate them
+detect_obstacles: False   # Detect them with mocap
+
+generate_obstacle_params:
+  x_min: -0.6
+  x_max: 0.6
+  y_min: -1
+  y_max: 1
+  # seed: 42
+  buffer: .1
+
+load_obstacle_params:
+  rhombuses:
+    - xCenter: -0.8
+      yCenter: -0.8
+      theta_rad: 1.9
+    - xCenter: -1.0
+      yCenter: 0.0
+      theta_rad: 0.8
+    - xCenter: -0.7
+      yCenter: 0.9
+      theta_rad: 0.02
+    - xCenter: 0.0
+      yCenter: -0.6
+      theta_rad: 1.0
+    - xCenter: 0.0
+      yCenter: 0.0
+      theta_rad: .6
+    - xCenter: 0.0
+      yCenter: 0.9
+      theta_rad: .8
+    - xCenter: 1.0
+      yCenter: -0.9
+      theta_rad: 1.2
+    - xCenter: 0.9
+      yCenter: 0.0
+      theta_rad: .6
+    - xCenter: 1.1
+      yCenter: 0.7
+      theta_rad: 1.6

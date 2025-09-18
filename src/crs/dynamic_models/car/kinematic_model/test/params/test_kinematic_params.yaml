@@ -1,0 +1,7 @@
+# size params
+lr: 0.038
+lf: 0.052
+tau: 0.01
+
+a: 6
+b: 0.2

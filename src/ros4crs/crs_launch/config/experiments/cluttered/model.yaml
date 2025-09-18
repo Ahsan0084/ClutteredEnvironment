@@ -1,0 +1,33 @@
+type: "kinematic_model"
+
+# Q (process noise covariance matrix)
+Q:
+  value:
+    [
+      [0.01, 0, 0, 0 ],
+      [0, 0.01, 0, 0],
+      [0, 0, 0.01, 0],
+      [0, 0, 0, 0.0001]
+    ]
+  is_diag: false
+
+model_params:
+  # size params
+  lr: 0.0517208446866485
+  lf: 0.0466291553133515
+  tau: 0.8 # time constant of first order approx
+
+  # Robin
+  # a: 5.77
+  # b: ???
+
+  # Daniel
+  a: 5.03
+  b: 0.0
+  # actual_b: .502
+
+  # Total width and length of vehicle
+  width: .07126
+  length: .12824
+  min_dist_to_obstacle: .03
+  additional_buffer: .01

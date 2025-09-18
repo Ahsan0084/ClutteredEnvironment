@@ -1,0 +1,21 @@
+<launch>
+    <arg name="car_state_topic" default="/state" doc="Topic where state of the car is published." />
+    <arg name="trajectory_topic" default="trajectory" doc="Topic where the trajectory is published" />
+    <arg name="trajectory_finished_topic" default="/trajectory_finished"/>
+    <arg name="obstacles_topic" default="/mocap/all_obstacles"/>
+    <arg name="controller_trajectory_topic" default="controller_node/trajectory"/>
+    <arg name="visualizer_topic" default="/planner_visualization" />
+    <arg name="planner_config_file" default="$(find ros_planners)/config/segment_planner.yaml" doc="Path to planner config .yaml file" />
+
+    <node pkg="ros_planners" name="planner_node" type="planner_node" output="screen">
+        <rosparam command="load" file="$(arg planner_config_file)" />
+
+        <remap from="planner_node/state" to="$(arg car_state_topic)" />
+        <remap from="planner_node/trajectory" to="$(arg trajectory_topic)" />
+        <remap from="planner_node/trajectory_finished" to="$(arg trajectory_finished_topic)" />
+        <remap from="planner_node/obstacles" to="$(arg obstacles_topic)" />
+        <remap from="planner_node/visualization" to="$(arg visualizer_topic)" />
+        <remap from="planner_node/controller_trajectory" to="$(arg controller_trajectory_topic)" />
+    </node>
+
+</launch>

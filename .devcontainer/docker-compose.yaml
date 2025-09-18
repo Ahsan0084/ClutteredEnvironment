@@ -1,0 +1,7 @@
+# docker-compose.yaml that overrides the default docker-composem.yaml file in the
+# CRS root folder. This file is used to start the service in the container.
+version: '3'
+services:
+  crs:
+    # Override the default command so the container doesn't exit.
+    command: /bin/sh -c "while sleep 1000; do :; done"
