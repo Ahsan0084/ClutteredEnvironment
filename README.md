@@ -211,6 +211,22 @@ After the `crs-docker` tool-chain setup:
       [ClutteredEnvironment]$ crs-docker up -b
       ```
 
+#### Verification
+
+<details>
+
+<summary>Expected outcome in console for <code>crs-docker up -b</code></summary>
+
+```sh
+#40 resolving provenance for metadata file
+#40 DONE 0.0s
+[+] Running 2/2
+ ✔ ghcr.io/intelligentcontrolsystems/crs-2.0:cluttered-environment  Built                                                                                                                 0.0s
+ ✔ Container crs                                                    Started
+```
+
+</details>
+
 ## Build and Run the Source Code
 
 The source code in this repository will be built in a Docker container created from the Docker image built in the previous section.
@@ -229,17 +245,34 @@ The source code in this repository will be built in a Docker container created f
       /code# crs init
       ```
 
-   * This is needed when source files changed
+   * This is needed initially, AND when source files changed
 
       ```console
-      /code# crs build && source devel/setup.bash
+      /code# crs build
       ```
+
+#### Verification
+
+<details>
+<summary>Expected outcome in console for <code>crs build</code></summary>
+
+```
+[build] Summary: All 26 packages succeeded!
+[build]   Ignored:   None.
+[build]   Warnings:  5 packages succeeded with warnings.
+[build]   Abandoned: None.
+[build]   Failed:    None.
+[build] Runtime: 1 minute and 50.6 seconds total.
+[build] Note: Workspace packages have changed, please re-source setup files to use them.
+```
+</details>
 
 ### Launch the Demo
 
-Run the simulation experiment with a single car using kinematic non-convex MPC on a kinematic dynamic model, with obstacle avoidance
+After building the source code, run the simulation experiment with a single car using kinematic non-convex MPC on a kinematic dynamic model, with obstacle avoidance
 
    ```console
+   /code# source devel/setup.bash
    /code# roslaunch crs_launch sim_single_car.launch
    ```
 
@@ -314,5 +347,24 @@ sudo systemctl restart docker
 ```
 
 And retry the `crs-docker up -b` command. It should get past the base image resolution.
+
+</details>
+
+<details>
+<summary>How long does the build take?</summary>
+
+Here are some references:
+
+* Machine specs
+
+   ```
+   OS: Ubuntu 24.04.3 LTS
+   CPU: 12th Gen Intel® Core™ i7-1260P × 16
+   MEM: 32.0 GiB
+   ```
+
+* Building time for the Docker image (`crs-docker up -b`): ~17 minutes
+* Building time for the source code (`crs build`): ~2 minutes
+
 
 </details>
