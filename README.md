@@ -8,7 +8,7 @@
 </div>
 
 ---
-This is the accompaning code of the paper titled "A novel MPC framework for efficient navigation of mobile robots in cluttered environments". This software is based on the Control and Robotics Software ([CRS](https://gitlab.ethz.ch/ics/crs)), an advanced control software framework to support simulations and experiments in the fields of control and robotics. CRS is built on top of the Robot Operating System (ROS) and primarily written in C++ and Python.
+This is the accompaning code of the paper titled "A novel MPC framework for efficient navigation of mobile robots in cluttered environments". 
 
 ## Demo
 
@@ -23,6 +23,7 @@ This is the accompaning code of the paper titled "A novel MPC framework for effi
 
 ## Prerequisites
 
+This software is based on the Control and Robotics Software ([CRS](https://gitlab.ethz.ch/ics/crs)), an advanced control software framework to support simulations and experiments in the fields of control and robotics. CRS is built on top of the Robot Operating System (ROS) and primarily written in C++ and Python.
 The CRS environment uses [Docker](https://www.docker.com) to allow cross-platform compatibility. The only requirement you have is to run an up-to-date operating system and up to 16 GB of free storage (some of it is only required during the setup). Below you find the install instructions for Ubuntu, macOS and Windows.
 
 ## Setting up the Docker Image
@@ -276,14 +277,14 @@ The source code in this repository will be built in a Docker container created f
 
 ### Launch the Demo
 
-After building the source code, run the simulation experiment with a single car using kinematic non-convex MPC on a kinematic dynamic model, with obstacle avoidance
+After building the source code, run the simulation experiment
 
    ```console
    /code# source devel/setup.bash
    /code# roslaunch crs_launch sim_single_car.launch
    ```
 
-And the same Demo as above will show up. One can drag the target destination around, before the car reaches it, to see the live re-planning and controls.
+And the same Demo as above will show up. One can drag the target destination around, before the car reaches it, to see the real-time re-planning to navigate around obstacles.
 
 #### How to customize the experiment
 
