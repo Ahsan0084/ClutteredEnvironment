@@ -18,7 +18,7 @@ This is the accompaning code of the paper titled "A novel MPC framework for effi
 
 🎥 [Click to watch the experiment video](https://youtu.be/Hn_hpAmGgq0)
 
-[![](./media/cluttered_mpc_sim.gif)](https://youtu.be/Hn_hpAmGgq0)
+[![](./media/arc_screenshot_anoted.png)](https://youtu.be/Hn_hpAmGgq0)
 
 
 ## Prerequisites
