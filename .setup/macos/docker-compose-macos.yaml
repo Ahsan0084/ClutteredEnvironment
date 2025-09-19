@@ -1,0 +1,36 @@
+name: "crs"
+services:
+  crs:
+    image: ghcr.io/intelligentcontrolsystems/crs-2.0:cluttered-environment
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crs
+    volumes:
+      - .:/code
+    environment:
+      - DISPLAY=novnc:0.0
+    depends_on:
+      - novnc
+    networks:
+      - x11
+    expose:
+      - "20210-20230/udp"
+      - "33300-33400/udp"
+    ports:
+      - "20210-20230:20210-20230/udp"
+      - "33300-33400:33300-33400/udp"
+
+  novnc:
+    image: theasp/novnc
+    environment:
+      - DISPLAY_WIDTH=1920
+      - DISPLAY_HEIGHT=1080
+      - RUN_XTERM=no
+    ports:
+      - "8080:8080"
+    networks:
+      - x11
+
+networks:
+  x11:

@@ -1,0 +1,8 @@
+state_type: kinematic_car
+planner_type: segment_planner
+start_immediately: true     # If false, wait until the user chooses a target to start
+max_rate: 100
+initial_target: [1.5, 0]
+
+planner_params:
+  goal_reached_buffer: 0.05   # If we are within this distance of the goal, we have "reached" it

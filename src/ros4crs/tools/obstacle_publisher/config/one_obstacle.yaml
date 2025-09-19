@@ -1,0 +1,17 @@
+obstacles:
+  rhombuses:
+    - xCenter: 0.7
+      yCenter: -0.4
+      theta_rad: 0.02
+      width: .144
+      height: .220
+    - xCenter: 7.0
+      yCenter: 7.0
+      theta_rad: 1.0
+      width: .144
+      height: .220
+    - xCenter: 9.0
+      yCenter: 9.0
+      theta_rad: .6
+      width: .144
+      height: .220
