@@ -8,11 +8,18 @@
 </div>
 
 ---
-This is the accompaning code of the paper titled "A novel MPC framework for efficient navigation of mobile robots in cluttered environments". This software is based on the Control and Robotics Software (CRS), an advanced control software framework to support simulations and experiments in the fields of control and robotics. CRS is built on top of the Robot Operating System (ROS) and primarily written in C++ and Python.
+This is the accompaning code of the paper titled "A novel MPC framework for efficient navigation of mobile robots in cluttered environments". This software is based on the Control and Robotics Software ([CRS](https://gitlab.ethz.ch/ics/crs)), an advanced control software framework to support simulations and experiments in the fields of control and robotics. CRS is built on top of the Robot Operating System (ROS) and primarily written in C++ and Python.
 
 ## Demo
 
 ![](./media/cluttered_mpc_sim.gif)
+
+## Experiments
+
+🎥 [Click to watch the experiment video](https://youtu.be/Hn_hpAmGgq0)
+
+[![](./media/cluttered_mpc_sim.gif)](https://youtu.be/Hn_hpAmGgq0)
+
 
 ## Prerequisites
 
