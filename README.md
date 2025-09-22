@@ -1,5 +1,6 @@
 <div align="center">
-  <h1>A novel MPC framework for efficient navigation of mobile robots in cluttered environments</h1>
+  <h1> A novel MPC framework for efficient navigation of mobile robots in cluttered environments </h1>
+
 
   <a href="https://opensource.org/licenses/MIT">
     <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT">
@@ -9,6 +10,8 @@
 
 ---
 This is the accompaning code of the paper titled "A novel MPC framework for efficient navigation of mobile robots in cluttered environments". 
+[Read preprint on arXiv](https://arxiv.org/abs/2509.15917)
+
 
 ## Demo
 
@@ -376,3 +379,15 @@ Here are some references:
 
 
 </details>
+
+## Citing us
+
+If you use this method, please cite our corresponding article:
+```
+@article{kohler2025cluttered,
+  title={An MPC framework for efficient navigation of mobile robots in cluttered environments},
+  author={K{\"o}hler, Johannes, Zhang, Daniel and Soloperto, Raffaele and Carron Andrea and Zeilinger, Melanie N},
+  journal={arXiv preprint arXiv:2509.15917},
+  year={2025}
+}
+```
